@@ -29,7 +29,7 @@ order = [ "default" ]
     capsule = true
     capsule_border = "primary"
     capsule_border_width = 1.0
-    capsule_fill = "surface_variant"
+    capsule_fill = "surface_container"
     capsule_opacity = 1.0
     capsule_padding = 6.0
     capsule_thickness = 0.75999999046325684
@@ -65,6 +65,7 @@ order = [ "default" ]
     widget_spacing = 6
 
         [bar.default.dead_zone]
+        click_through = false
 
         [[bar.default.capsule_group]]
         accordion = false
@@ -72,14 +73,18 @@ order = [ "default" ]
         border = "primary"
         border_width = 1.0
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g1"
-        members = [ "cat_2", "cpu", "ram", "temp", "sysmon" ]
+        members = [ "cpu", "ram", "temp", "sysmon" ]
         opacity = 1.0
         padding = 6.0
 
 [battery]
 warning_threshold = 10
+
+[bluetooth]
+connect_when_enabled = false
+connection_notifications = false
 
 [brightness]
 enable_ddcutil = false
@@ -97,6 +102,8 @@ refresh_minutes = 5
 
     [calendar.account.personal_google]
     calendars = []
+    client_cert_file = ""
+    client_key_file = ""
     color = "primary"
     credential_source = "secret-service"
     name = "Fabio's Calendar"
@@ -114,7 +121,9 @@ refresh_minutes = 5
     use_event_reminders = true
 
 [control_center]
+circular_avatar = true
 hidden_tabs = []
+show_avatar_border = true
 show_session_button = true
 show_shortcut_labels = true
 sidebar = "compact"
@@ -122,8 +131,14 @@ sidebar_section = "compact"
 width = 700
 
     [control_center.calendar]
+    hide_past_events = false
+    past_events_threshold_minutes = 30
     show_events_card = true
+    show_events_location = false
     show_week_numbers = false
+
+    [control_center.media]
+    show_visualizer = true
 
     [[control_center.shortcuts]]
     type = "bluetooth"
@@ -158,8 +173,9 @@ active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
 background_opacity = 0.87999999523162842
-border = "outline"
+border = "outline_variant"
 border_width = 0.0
+compositor_blur = true
 concave_edge_corners = true
 cross_axis_padding = 8
 enabled = false
@@ -297,27 +313,27 @@ wallpaper = "/home/fabio/Pictures/Wallpapers/a_white_light_pole_with_a_jet_trail
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000002" ]
+widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 854.0
-    cy = 778.0
+    cx = 960.0
+    cy = 898.0
     enabled = true
-    output = "eDP-1"
-    placement_height = 960.0
-    placement_width = 1707.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -332,23 +348,6 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
         show_unlock_hint = true
         show_weather = true
 
-    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-    box_height = 240.0
-    box_width = 320.0
-    cx = 1493.5
-    cy = 168.0
-    enabled = true
-    output = "eDP-1"
-    placement_height = 960.0
-    placement_width = 1707.0
-    rotation = 0.0
-    type = "clock"
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
-        background = false
-        circle = true
-        clock_style = "analog"
-
 [nightlight]
 enabled = true
 force = false
@@ -358,7 +357,7 @@ temperature_night = 3500
 [notification]
 background_opacity = 0.97000002861022949
 border = true
-border_color = "outline"
+border_color = "outline_variant"
 border_width = 1.0
 collapse_on_dismiss = true
 enable_daemon = true
@@ -379,7 +378,7 @@ width = 360
 [osd]
 background_opacity = 0.97000002861022949
 border = true
-border_color = "outline"
+border_color = "outline_variant"
 border_width = 1.0
 enabled = true
 follow_focused_output = false
@@ -396,11 +395,13 @@ scale = 1.0
     bluetooth = true
     brightness = true
     caffeine = true
+    custom = true
     dnd = true
     keyboard_backlight = true
     keyboard_layout = true
     lock_keys = true
     media = true
+    media_volume = true
     nightlight = true
     power_profile = true
     privacy = true
@@ -413,7 +414,7 @@ scale = 1.0
 
 [plugins]
 auto_update = "all"
-enabled = [ "noctalia/bongocat", "noctalia/screen_recorder", "dotnetrob/cat" ]
+enabled = [ "noctalia/bongocat", "noctalia/screen_recorder", "noctalia/notes" ]
 
     [[plugins.source]]
     enabled = true
@@ -446,6 +447,7 @@ font_family = "sans-serif"
 input_borders = true
 launch_apps_as_systemd_services = false
 launch_apps_custom_command = ""
+niri_overview_close_on_launch_enabled = false
 niri_overview_type_to_launch_enabled = false
 offline_mode = false
 password_style = "default"
@@ -463,6 +465,8 @@ show_close_buttons = true
 show_location = true
 telemetry_enabled = false
 time_format = "{:%H:%M}"
+umbriel_audio_provider_enabled = false
+umbriel_overview_close_on_launch_enabled = false
 umbriel_overview_type_to_launch_enabled = false
 
     [shell.animation]
@@ -482,6 +486,7 @@ umbriel_overview_type_to_launch_enabled = false
     compact = false
     default_view = "recent"
     fetch_exchange_rates = true
+    ignore_mouse = false
     layout = "full"
     pinned = []
     provider_prefix = "/"
@@ -489,6 +494,7 @@ umbriel_overview_type_to_launch_enabled = false
     show_app_actions = false
     show_app_origin_indicator = true
     show_icons = true
+    show_navigation_labels = true
     show_session_button = true
     show_settings_button = true
     sort_by_usage = true
@@ -504,7 +510,7 @@ umbriel_overview_type_to_launch_enabled = false
     blacklist = []
 
     [shell.panel]
-    border_color = "outline"
+    border_color = "outline_variant"
     border_width = 1.0
     borders = true
     clipboard_placement = "floating"
@@ -545,16 +551,23 @@ umbriel_overview_type_to_launch_enabled = false
     close_on_copy = true
     close_on_save = true
     confirm_region = false
+    copy_on_close = false
     copy_to_clipboard = true
     directory = ""
     filename_pattern = ""
+    format = "png"
     freeze_screen = true
     pipe_command = ""
     pipe_to_command = false
+    quality = 90
+    region_border_width = 2.0
+    region_dim_opacity = 0.64999997615814209
     region_modifier = "none"
     remember_last_region = false
     save_to_file = true
     show_cursor = false
+    show_region_dimensions = true
+    show_region_hint = true
     skip_annotate_on_copy_save = false
 
     [shell.session]
@@ -571,6 +584,7 @@ umbriel_overview_type_to_launch_enabled = false
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "1"
         variant = "default"
 
@@ -581,6 +595,7 @@ umbriel_overview_type_to_launch_enabled = false
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "2"
         variant = "default"
 
@@ -591,6 +606,7 @@ umbriel_overview_type_to_launch_enabled = false
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "3"
         variant = "default"
 
@@ -601,6 +617,7 @@ umbriel_overview_type_to_launch_enabled = false
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "4"
         variant = "default"
 
@@ -611,6 +628,7 @@ umbriel_overview_type_to_launch_enabled = false
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "5"
         variant = "destructive"
 
@@ -702,6 +720,7 @@ transition_on_startup = true
     enabled = false
     interval_seconds = 1800
     order = "random"
+    pause_on_fullscreen = false
     recursive = true
 
 [weather]
@@ -719,7 +738,10 @@ type = "active_window"
 
 [widget.cat]
 audio_spectrum = true
-input_devices = [ "/dev/input/event9" ]
+input_devices = [
+    "/dev/input/by-id/usb-ROYUAN_2.4G_Wireless_Keyboard-event-if01",
+    "/dev/input/by-id/usb-ROYUAN_2.4G_Wireless_Keyboard-event-kbd"
+]
 rave_mode = true
 tappy_mode = true
 type = "noctalia/bongocat:cat"
@@ -761,7 +783,7 @@ type = "lock_keys"
 [widget.media]
 art_size = 16.0
 artist_first = true
-capsule_fill = "surface_variant"
+capsule_fill = "surface_container"
 color = "primary"
 hide_when_no_media = true
 icon_color = "primary"
