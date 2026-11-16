@@ -214,8 +214,8 @@
         "nixvim": "nixvim"
       },
       "locked": {
-        "lastModified": 1794011493,
-        "narHash": "sha256-8xP9BmyJkQ1G5DJ3AOpvz2giu+Y9qsxN5xBK/V5fg4Q=",
+        "lastModified": 1794788280,
+        "narHash": "sha256-X1/D3TjgeJCBDYRO5TlP7J5D1tpFS2udHBfzxXe+US4=",
         "path": "/home/fabio/my_github_clones/nvim-flake",
         "type": "path"
       },
