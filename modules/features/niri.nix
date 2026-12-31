@@ -301,7 +301,7 @@
 
             hotkey-overlay {
                 // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-                // skip-at-startup
+                skip-at-startup
             }
 
             // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -669,6 +669,8 @@
                 Ctrl+M { screenshot; }
                 Ctrl+Print { screenshot-screen; }
                 Alt+Print { screenshot-window; }
+
+                Mod+E hotkey-overlay-title="Open File Manager" { spawn "nautilus"; }
 
                 // Applications such as remote-desktop clients and software KVM switches may
                 // request that niri stops processing the keyboard shortcuts defined here
